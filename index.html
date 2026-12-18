@@ -832,7 +832,7 @@ function initGL() {
 
   const dbg = gl.getExtension('WEBGL_debug_renderer_info');
   const rend = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : 'WebGL2';
-  // "ANGLE (AMD, AMD Radeon(TM) 780M Graphics (0x00001900), Direct3D11 ...)" -> "AMD RADEON(TM) 780M GRAPHICS"
+  // "ANGLE (Vendor, Vendor GPU Name (0x0000abcd), Direct3D11 ...)" -> "VENDOR GPU NAME"
   const parts = rend.replace(/^ANGLE \((.*)\)$/, '$1').split(',').map((s) => s.trim());
   const gpuName = (parts[1] || parts[0]).replace(/\(0x[0-9a-f]+\)/gi, '').replace(/\s*Direct3D.*$/i, '').replace(/\s+/g, ' ').trim();
   $('#stGpu').textContent = 'GPU ' + gpuName.slice(0, 38).toUpperCase();
